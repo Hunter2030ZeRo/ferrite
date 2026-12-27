@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+CompileFlags:
+  CompilationDatabase: Ancestors
+  Remove:
+    - -mllvm
+    - -flto*
+    - -fsplit-lto-unit
+    - -fdebug-info-for-profiling
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+
+Index:
+  Background: Build
+
+Completion:
+  HeaderInsertion: Never
+
+Hover:
+  ShowAKA: Yes
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
