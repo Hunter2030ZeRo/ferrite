@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Kernel build artifacts
+*.o
+*.ko
+*.ko.gz
+*.ko.xz
+*.ko.zst
+*.mod
+*.mod.c
+*.symvers
+*.o.symversions
+*.mod.yaml
+modules.order
+.tmp_versions/
+.tmp_*
+
+# Kbuild dependency tracking
+.*.cmd
+.*.d
+
+# Clang / LLVM
+*.bc
+*.ll
+*.opt.yaml
+
+# clangd / Bear
+compile_commands.json
+compile_flags.txt
+.cache/clangd/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Debugging and profiling
+*.log
+*.profraw
+*.profdata
+perf.data*
+
+# Python training tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
