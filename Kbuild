@@ -8,6 +8,7 @@ ferrite-y := src/main.o
 ferrite-y += src/core/controller.o
 ferrite-y += src/core/config.o
 ferrite-y += src/core/state.o
+ferrite-y += src/core/ring.o
 
 # Metrics
 ferrite-y += src/metrics/cpu.o

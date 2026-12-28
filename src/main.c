@@ -6,14 +6,16 @@
 #include <linux/module.h>
 #include <linux/printk.h>
 
-static int __init ferrite_init(void) {
-    pr_info("Initialized\n");
+static int __init ferrite_init(void)
+{
+	pr_info("Initialized\n");
 
-    return 0;
+	return 0;
 }
 
-static void __exit ferrite_exit(void) {
-    pr_info("Unloaded\n");
+static void __exit ferrite_exit(void)
+{
+	pr_info("Unloaded\n");
 }
 
 module_init(ferrite_init);
