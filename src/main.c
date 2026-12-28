@@ -6,8 +6,18 @@
 #include <linux/module.h>
 #include <linux/printk.h>
 
+#include <ferrite/ferrite.h>
+
+static struct ferrite_context ferrite;
+
 static int __init ferrite_init(void)
 {
+	int ret;
+	
+	ret = ferrite_controller_init(&ferrite);
+	if (ret)
+		return ret;
+	
 	pr_info("Initialized\n");
 
 	return 0;
@@ -15,6 +25,8 @@ static int __init ferrite_init(void)
 
 static void __exit ferrite_exit(void)
 {
+	ferrite_controller_destroy(&ferrite);
+	
 	pr_info("Unloaded\n");
 }
 

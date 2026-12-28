@@ -4,6 +4,7 @@
 #define FERRITE_RING_H
 
 #include <linux/types.h>
+
 #include <ferrite/types.h>
 
 struct ferrite_ring {

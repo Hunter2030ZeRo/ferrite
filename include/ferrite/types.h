@@ -26,4 +26,4 @@ struct ferrite_sample {
 	u32 nr_running;
 };
 
-#endif /* FERRITE_TYES_H */
+#endif /* FERRITE_TYPES_H */
