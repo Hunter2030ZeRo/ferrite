@@ -5,6 +5,9 @@
 
 #include <ferrite/types.h>
 
+int ferrite_pmu_init(void);
+void ferrite_pmu_destroy(void);
+
 void ferrite_collect_cpu(struct ferrite_sample *sample);
 
 #endif /* FERRITE_METRICS_H */
