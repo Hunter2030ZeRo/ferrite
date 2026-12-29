@@ -47,7 +47,17 @@ deps_src/core/controller.o := \
     $(wildcard include/config/CC_HAS_NAMED_AS) \
     $(wildcard include/config/USE_X86_SEG_SUPPORT) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/percpu_types.h \
-  include/ferrite/ferrite.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/container_of.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/build_bug.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/compiler.h \
+    $(wildcard include/config/TRACE_BRANCH_PROFILING) \
+    $(wildcard include/config/PROFILE_ALL_BRANCHES) \
+    $(wildcard include/config/OBJTOOL) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated/asm/rwonce.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/rwonce.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kasan-checks.h \
+    $(wildcard include/config/KASAN_GENERIC) \
+    $(wildcard include/config/KASAN_SW_TAGS) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/types.h \
     $(wildcard include/config/HAVE_UID16) \
     $(wildcard include/config/UID16) \
@@ -72,29 +82,18 @@ deps_src/core/controller.o := \
     $(wildcard include/config/X86_32) \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/posix_types_64.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/asm-generic/posix_types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/workqueue.h \
-    $(wildcard include/config/DEBUG_OBJECTS_WORK) \
-    $(wildcard include/config/LOCKDEP) \
-    $(wildcard include/config/FREEZER) \
-    $(wildcard include/config/SYSFS) \
-    $(wildcard include/config/WQ_WATCHDOG) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/alloc_tag.h \
-    $(wildcard include/config/MEM_ALLOC_PROFILING_DEBUG) \
-    $(wildcard include/config/MEM_ALLOC_PROFILING) \
-    $(wildcard include/config/ARCH_MODULE_NEEDS_WEAK_PER_CPU) \
-    $(wildcard include/config/MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/bug.h \
-    $(wildcard include/config/GENERIC_BUG) \
-    $(wildcard include/config/PRINTK) \
-    $(wildcard include/config/BUG_ON_DATA_CORRUPTION) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kcsan-checks.h \
+    $(wildcard include/config/KCSAN_WEAK_MEMORY) \
+    $(wildcard include/config/KCSAN_IGNORE_ATOMICS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/ktime.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/bug.h \
+    $(wildcard include/config/GENERIC_BUG) \
     $(wildcard include/config/DEBUG_BUGVERBOSE) \
     $(wildcard include/config/DEBUG_BUGVERBOSE_DETAILED) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/stringify.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/instrumentation.h \
     $(wildcard include/config/NOINSTR_VALIDATION) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/objtool.h \
-    $(wildcard include/config/OBJTOOL) \
     $(wildcard include/config/FRAME_POINTER) \
     $(wildcard include/config/MITIGATION_UNRET_ENTRY) \
     $(wildcard include/config/MITIGATION_SRSO) \
@@ -108,17 +107,6 @@ deps_src/core/controller.o := \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/static_call_types.h \
     $(wildcard include/config/HAVE_STATIC_CALL) \
     $(wildcard include/config/HAVE_STATIC_CALL_INLINE) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/compiler.h \
-    $(wildcard include/config/TRACE_BRANCH_PROFILING) \
-    $(wildcard include/config/PROFILE_ALL_BRANCHES) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated/asm/rwonce.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/rwonce.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kasan-checks.h \
-    $(wildcard include/config/KASAN_GENERIC) \
-    $(wildcard include/config/KASAN_SW_TAGS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kcsan-checks.h \
-    $(wildcard include/config/KCSAN_WEAK_MEMORY) \
-    $(wildcard include/config/KCSAN_IGNORE_ATOMICS) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bug.h \
     $(wildcard include/config/BUG) \
     $(wildcard include/config/GENERIC_BUG_RELATIVE_POINTERS) \
@@ -131,13 +119,13 @@ deps_src/core/controller.o := \
     $(wildcard include/config/CONSOLE_LOGLEVEL_DEFAULT) \
     $(wildcard include/config/CONSOLE_LOGLEVEL_QUIET) \
     $(wildcard include/config/EARLY_PRINTK) \
+    $(wildcard include/config/PRINTK) \
     $(wildcard include/config/PRINTK_INDEX) \
     $(wildcard include/config/DYNAMIC_DEBUG) \
     $(wildcard include/config/DYNAMIC_DEBUG_CORE) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/init.h \
     $(wildcard include/config/MEMORY_HOTPLUG) \
     $(wildcard include/config/HAVE_ARCH_PREL32_RELOCATIONS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/build_bug.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kern_levels.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/linkage.h \
     $(wildcard include/config/ARCH_USE_SYM_ANNOTATIONS) \
@@ -185,6 +173,7 @@ deps_src/core/controller.o := \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/byteorder/generic.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/lockdep_types.h \
     $(wildcard include/config/PROVE_RAW_LOCK_NESTING) \
+    $(wildcard include/config/LOCKDEP) \
     $(wildcard include/config/LOCK_STAT) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/dynamic_debug.h \
     $(wildcard include/config/JUMP_LABEL) \
@@ -199,32 +188,173 @@ deps_src/core/controller.o := \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/jump_label.h \
     $(wildcard include/config/HAVE_JUMP_LABEL_HACK) \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/nops.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/codetag.h \
-    $(wildcard include/config/MODULES) \
-    $(wildcard include/config/CODE_TAGGING) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/container_of.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/preempt.h \
-    $(wildcard include/config/HAS_SEPARATE_PREEMPT_RESCHED_BITS) \
-    $(wildcard include/config/PREEMPT_RT) \
-    $(wildcard include/config/PREEMPT_COUNT) \
-    $(wildcard include/config/DEBUG_PREEMPT) \
-    $(wildcard include/config/TRACE_PREEMPT_TOGGLE) \
-    $(wildcard include/config/PREEMPTION) \
-    $(wildcard include/config/PREEMPT_NOTIFIERS) \
-    $(wildcard include/config/PREEMPT_DYNAMIC) \
-    $(wildcard include/config/PREEMPT) \
-    $(wildcard include/config/PREEMPT_LAZY) \
-    $(wildcard include/config/PREEMPT_NONE) \
-    $(wildcard include/config/PREEMPT_VOLUNTARY) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/preempt.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/rmwcc.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/jiffies.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/cache.h \
+    $(wildcard include/config/ARCH_HAS_CACHE_LINE_SIZE) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/kernel.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/sysinfo.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/cache.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cache.h \
+    $(wildcard include/config/X86_L1_CACHE_SHIFT) \
+    $(wildcard include/config/X86_INTERNODE_CACHE_SHIFT) \
+    $(wildcard include/config/X86_VSMP) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/math64.h \
+    $(wildcard include/config/ARCH_SUPPORTS_INT128) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/math.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/div64.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/div64.h \
+    $(wildcard include/config/CC_OPTIMIZE_FOR_PERFORMANCE) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/math64.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/minmax.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/time.h \
+    $(wildcard include/config/POSIX_TIMERS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/time64.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/time64.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/time.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/time_types.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/time32.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/timex.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/timex.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/timex.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/processor.h \
+    $(wildcard include/config/X86_VMX_FEATURE_NAMES) \
+    $(wildcard include/config/X86_IOPL_IOPERM) \
+    $(wildcard include/config/VM86) \
+    $(wildcard include/config/X86_USER_SHADOW_STACK) \
+    $(wildcard include/config/X86_DEBUG_FPU) \
+    $(wildcard include/config/PARAVIRT_XXL) \
+    $(wildcard include/config/CC_IS_CLANG) \
+    $(wildcard include/config/CPU_SUP_AMD) \
+    $(wildcard include/config/XEN) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/processor-flags.h \
+    $(wildcard include/config/MITIGATION_PAGE_TABLE_ISOLATION) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/processor-flags.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/mem_encrypt.h \
+    $(wildcard include/config/ARCH_HAS_MEM_ENCRYPT) \
+    $(wildcard include/config/AMD_MEM_ENCRYPT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/mem_encrypt.h \
+    $(wildcard include/config/X86_MEM_ENCRYPT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/cc_platform.h \
+    $(wildcard include/config/ARCH_HAS_CC_PLATFORM) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/ptrace.h \
+    $(wildcard include/config/PARAVIRT) \
+    $(wildcard include/config/IA32_EMULATION) \
+    $(wildcard include/config/X86_DEBUGCTLMSR) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/segment.h \
+    $(wildcard include/config/XEN_PV) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/alternative.h \
+    $(wildcard include/config/CALL_THUNKS) \
+    $(wildcard include/config/MITIGATION_ITS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page_types.h \
+    $(wildcard include/config/PHYSICAL_START) \
+    $(wildcard include/config/PHYSICAL_ALIGN) \
+    $(wildcard include/config/DYNAMIC_PHYSICAL_MASK) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/page.h \
+    $(wildcard include/config/PAGE_SHIFT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page_64_types.h \
+    $(wildcard include/config/KASAN) \
+    $(wildcard include/config/RANDOMIZE_BASE) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/kaslr.h \
+    $(wildcard include/config/RANDOMIZE_MEMORY) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/ptrace.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/ptrace-abi.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/paravirt-base.h \
+    $(wildcard include/config/PARAVIRT_SPINLOCKS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/proto.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/ldt.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/sigcontext.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/current.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/percpu.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/percpu.h \
+    $(wildcard include/config/DEBUG_PREEMPT) \
     $(wildcard include/config/HAVE_SETUP_PER_CPU_AREA) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/threads.h \
     $(wildcard include/config/BASE_SMALL) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/percpu-defs.h \
-    $(wildcard include/config/AMD_MEM_ENCRYPT) \
+    $(wildcard include/config/ARCH_MODULE_NEEDS_WEAK_PER_CPU) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpufeatures.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpuid/types.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpuid/leaf_types.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page_64.h \
+    $(wildcard include/config/DEBUG_VIRTUAL) \
+    $(wildcard include/config/X86_VSYSCALL_EMULATION) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kmsan-checks.h \
+    $(wildcard include/config/KMSAN) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/mmdebug.h \
+    $(wildcard include/config/DEBUG_VM) \
+    $(wildcard include/config/DEBUG_VM_IRQSOFF) \
+    $(wildcard include/config/DEBUG_VM_PGFLAGS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/bug.h \
+    $(wildcard include/config/BUG_ON_DATA_CORRUPTION) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/range.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/memory_model.h \
+    $(wildcard include/config/FLATMEM) \
+    $(wildcard include/config/SPARSEMEM_VMEMMAP) \
+    $(wildcard include/config/SPARSEMEM) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/pfn.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/getorder.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/log2.h \
+    $(wildcard include/config/ARCH_HAS_ILOG2_U32) \
+    $(wildcard include/config/ARCH_HAS_ILOG2_U64) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/bitops.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/typecheck.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/generic-non-atomic.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/barrier.h \
+    $(wildcard include/config/X86_CMOV) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/barrier.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/bitops.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/rmwcc.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/sched.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/arch_hweight.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/const_hweight.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/instrumented-atomic.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/instrumented.h \
+    $(wildcard include/config/DEBUG_ATOMIC) \
+    $(wildcard include/config/DEBUG_ATOMIC_LARGEST_ALIGN) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/instrumented-non-atomic.h \
+    $(wildcard include/config/KCSAN_ASSUME_PLAIN_WRITES_ATOMIC) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/instrumented-lock.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/le.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/ext2-atomic-setbit.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/pgtable_types.h \
+    $(wildcard include/config/X86_INTEL_MEMORY_PROTECTION_KEYS) \
+    $(wildcard include/config/X86_PAE) \
+    $(wildcard include/config/MEM_SOFT_DIRTY) \
+    $(wildcard include/config/HAVE_ARCH_USERFAULTFD_WP) \
+    $(wildcard include/config/PGTABLE_LEVELS) \
+    $(wildcard include/config/PROC_FS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/pgtable_64_types.h \
+    $(wildcard include/config/DEBUG_KMAP_LOCAL_FORCE_MAP) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/sparsemem.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/desc_defs.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/special_insns.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/errno.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/errno.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/irqflags.h \
+    $(wildcard include/config/PROVE_LOCKING) \
+    $(wildcard include/config/TRACE_IRQFLAGS) \
+    $(wildcard include/config/PREEMPT_RT) \
+    $(wildcard include/config/IRQSOFF_TRACER) \
+    $(wildcard include/config/PREEMPT_TRACER) \
+    $(wildcard include/config/DEBUG_IRQFLAGS) \
+    $(wildcard include/config/TRACE_IRQFLAGS_SUPPORT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/irqflags_types.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/irqflags.h \
+    $(wildcard include/config/DEBUG_ENTRY) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/nospec-branch.h \
+    $(wildcard include/config/CALL_THUNKS_DEBUG) \
+    $(wildcard include/config/MITIGATION_CALL_DEPTH_TRACKING) \
+    $(wildcard include/config/MITIGATION_IBPB_ENTRY) \
+    $(wildcard include/config/BPF_JIT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/static_key.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/msr-index.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/unwind_hints.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/orc_types.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/GEN-for-each-reg.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/paravirt.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/paravirt_types.h \
+    $(wildcard include/config/ZERO_CALL_USED_REGS) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/cpumask.h \
     $(wildcard include/config/FORCE_NR_CPUS) \
     $(wildcard include/config/HOTPLUG_CPU) \
@@ -233,45 +363,16 @@ deps_src/core/controller.o := \
     $(wildcard include/config/CPUMASK_OFFSTACK) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/atomic.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/atomic.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/alternative.h \
-    $(wildcard include/config/CALL_THUNKS) \
-    $(wildcard include/config/MITIGATION_ITS) \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cmpxchg.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpufeatures.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cmpxchg_64.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/barrier.h \
-    $(wildcard include/config/X86_CMOV) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/barrier.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/atomic64_64.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/atomic/atomic-arch-fallback.h \
     $(wildcard include/config/GENERIC_ATOMIC64) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/atomic/atomic-long.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/atomic/atomic-instrumented.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/instrumented.h \
-    $(wildcard include/config/DEBUG_ATOMIC) \
-    $(wildcard include/config/DEBUG_ATOMIC_LARGEST_ALIGN) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kmsan-checks.h \
-    $(wildcard include/config/KMSAN) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/bitmap.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/align.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/align.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/bitops.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/typecheck.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/kernel.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/sysinfo.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/generic-non-atomic.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/bitops.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/sched.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/arch_hweight.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/const_hweight.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/instrumented-atomic.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/instrumented-non-atomic.h \
-    $(wildcard include/config/KCSAN_ASSUME_PLAIN_WRITES_ATOMIC) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/instrumented-lock.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/le.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/bitops/ext2-atomic-setbit.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/errno.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/errno.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/find.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/string.h \
     $(wildcard include/config/BINARY_PRINTF) \
@@ -294,7 +395,6 @@ deps_src/core/controller.o := \
     $(wildcard include/config/HAVE_ARCH_NODE_DEV_GROUP) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/nodemask.h \
     $(wildcard include/config/HIGHMEM) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/minmax.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/nodemask_types.h \
     $(wildcard include/config/NODES_SHIFT) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/random.h \
@@ -304,16 +404,8 @@ deps_src/core/controller.o := \
     $(wildcard include/config/PREEMPT_) \
     $(wildcard include/config/DEBUG_ATOMIC_SLEEP) \
     $(wildcard include/config/MMU) \
-    $(wildcard include/config/PROVE_LOCKING) \
     $(wildcard include/config/DYNAMIC_FTRACE) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kstrtox.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/log2.h \
-    $(wildcard include/config/ARCH_HAS_ILOG2_U32) \
-    $(wildcard include/config/ARCH_HAS_ILOG2_U64) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/math.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/div64.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/div64.h \
-    $(wildcard include/config/CC_OPTIMIZE_FOR_PERFORMANCE) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/sprintf.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/trace_printk.h \
     $(wildcard include/config/TRACING) \
@@ -333,11 +425,44 @@ deps_src/core/controller.o := \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/asm-generic/ioctl.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/irqnr.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/irqnr.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/sparsemem.h \
-    $(wildcard include/config/SPARSEMEM) \
-    $(wildcard include/config/X86_PAE) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/page.h \
-    $(wildcard include/config/PAGE_SHIFT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/frame.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/fpu/types.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/vmxfeatures.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/vdso/processor.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/shstk.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/personality.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/personality.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/tsc.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpufeature.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated/asm/cpufeaturemasks.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/msr.h \
+    $(wildcard include/config/TRACEPOINTS) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpumask.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/msr.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/shared/msr.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/percpu.h \
+    $(wildcard include/config/MODULES) \
+    $(wildcard include/config/KMALLOC_PARTITION_CACHES) \
+    $(wildcard include/config/PAGE_SIZE_4KB) \
+    $(wildcard include/config/NEED_PER_CPU_PAGE_FIRST_CHUNK) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/alloc_tag.h \
+    $(wildcard include/config/MEM_ALLOC_PROFILING_DEBUG) \
+    $(wildcard include/config/MEM_ALLOC_PROFILING) \
+    $(wildcard include/config/MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/codetag.h \
+    $(wildcard include/config/CODE_TAGGING) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/preempt.h \
+    $(wildcard include/config/HAS_SEPARATE_PREEMPT_RESCHED_BITS) \
+    $(wildcard include/config/PREEMPT_COUNT) \
+    $(wildcard include/config/TRACE_PREEMPT_TOGGLE) \
+    $(wildcard include/config/PREEMPTION) \
+    $(wildcard include/config/PREEMPT_NOTIFIERS) \
+    $(wildcard include/config/PREEMPT_DYNAMIC) \
+    $(wildcard include/config/PREEMPT) \
+    $(wildcard include/config/PREEMPT_LAZY) \
+    $(wildcard include/config/PREEMPT_NONE) \
+    $(wildcard include/config/PREEMPT_VOLUNTARY) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/preempt.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/smp.h \
     $(wildcard include/config/UP_LATE_INIT) \
     $(wildcard include/config/CSD_LOCK_WAIT_DEBUG) \
@@ -350,146 +475,12 @@ deps_src/core/controller.o := \
     $(wildcard include/config/HAVE_ARCH_WITHIN_STACK_FRAMES) \
     $(wildcard include/config/SH) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/restart_block.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/time64.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/math64.h \
-    $(wildcard include/config/ARCH_SUPPORTS_INT128) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/math64.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/time64.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/time.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/time_types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/current.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/cache.h \
-    $(wildcard include/config/ARCH_HAS_CACHE_LINE_SIZE) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/vdso/cache.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cache.h \
-    $(wildcard include/config/X86_L1_CACHE_SHIFT) \
-    $(wildcard include/config/X86_INTERNODE_CACHE_SHIFT) \
-    $(wildcard include/config/X86_VSMP) \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/thread_info.h \
-    $(wildcard include/config/VM86) \
     $(wildcard include/config/X86_FRED) \
-    $(wildcard include/config/X86_IOPL_IOPERM) \
     $(wildcard include/config/COMPAT) \
-    $(wildcard include/config/IA32_EMULATION) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page_types.h \
-    $(wildcard include/config/PHYSICAL_START) \
-    $(wildcard include/config/PHYSICAL_ALIGN) \
-    $(wildcard include/config/DYNAMIC_PHYSICAL_MASK) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/mem_encrypt.h \
-    $(wildcard include/config/ARCH_HAS_MEM_ENCRYPT) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/mem_encrypt.h \
-    $(wildcard include/config/X86_MEM_ENCRYPT) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/cc_platform.h \
-    $(wildcard include/config/ARCH_HAS_CC_PLATFORM) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page_64_types.h \
-    $(wildcard include/config/KASAN) \
-    $(wildcard include/config/RANDOMIZE_BASE) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/kaslr.h \
-    $(wildcard include/config/RANDOMIZE_MEMORY) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/page_64.h \
-    $(wildcard include/config/DEBUG_VIRTUAL) \
-    $(wildcard include/config/X86_VSYSCALL_EMULATION) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/mmdebug.h \
-    $(wildcard include/config/DEBUG_VM) \
-    $(wildcard include/config/DEBUG_VM_IRQSOFF) \
-    $(wildcard include/config/DEBUG_VM_PGFLAGS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/range.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/memory_model.h \
-    $(wildcard include/config/FLATMEM) \
-    $(wildcard include/config/SPARSEMEM_VMEMMAP) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/pfn.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/getorder.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpufeature.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/processor.h \
-    $(wildcard include/config/X86_VMX_FEATURE_NAMES) \
-    $(wildcard include/config/X86_USER_SHADOW_STACK) \
-    $(wildcard include/config/X86_DEBUG_FPU) \
-    $(wildcard include/config/PARAVIRT_XXL) \
-    $(wildcard include/config/CC_IS_CLANG) \
-    $(wildcard include/config/CPU_SUP_AMD) \
-    $(wildcard include/config/XEN) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/processor-flags.h \
-    $(wildcard include/config/MITIGATION_PAGE_TABLE_ISOLATION) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/processor-flags.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/ptrace.h \
-    $(wildcard include/config/PARAVIRT) \
-    $(wildcard include/config/X86_DEBUGCTLMSR) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/segment.h \
-    $(wildcard include/config/XEN_PV) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/ptrace.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/ptrace-abi.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/paravirt-base.h \
-    $(wildcard include/config/PARAVIRT_SPINLOCKS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/proto.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/ldt.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/sigcontext.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpuid/types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpuid/leaf_types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/pgtable_types.h \
-    $(wildcard include/config/X86_INTEL_MEMORY_PROTECTION_KEYS) \
-    $(wildcard include/config/MEM_SOFT_DIRTY) \
-    $(wildcard include/config/HAVE_ARCH_USERFAULTFD_WP) \
-    $(wildcard include/config/PGTABLE_LEVELS) \
-    $(wildcard include/config/PROC_FS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/pgtable_64_types.h \
-    $(wildcard include/config/DEBUG_KMAP_LOCAL_FORCE_MAP) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/desc_defs.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/special_insns.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/irqflags.h \
-    $(wildcard include/config/TRACE_IRQFLAGS) \
-    $(wildcard include/config/IRQSOFF_TRACER) \
-    $(wildcard include/config/PREEMPT_TRACER) \
-    $(wildcard include/config/DEBUG_IRQFLAGS) \
-    $(wildcard include/config/TRACE_IRQFLAGS_SUPPORT) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/irqflags_types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/irqflags.h \
-    $(wildcard include/config/DEBUG_ENTRY) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/nospec-branch.h \
-    $(wildcard include/config/CALL_THUNKS_DEBUG) \
-    $(wildcard include/config/MITIGATION_CALL_DEPTH_TRACKING) \
-    $(wildcard include/config/MITIGATION_IBPB_ENTRY) \
-    $(wildcard include/config/BPF_JIT) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/static_key.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/msr-index.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/unwind_hints.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/orc_types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/GEN-for-each-reg.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/paravirt.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/paravirt_types.h \
-    $(wildcard include/config/ZERO_CALL_USED_REGS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/frame.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/fpu/types.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/vmxfeatures.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/vdso/processor.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/shstk.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/personality.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/personality.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated/asm/cpufeaturemasks.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/asm-generic/thread_info_tif.h \
   /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/smp.h \
     $(wildcard include/config/DEBUG_NMI_SELFTEST) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/cpumask.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/timer.h \
-    $(wildcard include/config/DEBUG_OBJECTS_TIMERS) \
-    $(wildcard include/config/NO_HZ_COMMON) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/ktime.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/jiffies.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/time.h \
-    $(wildcard include/config/POSIX_TIMERS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/time32.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/timex.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/uapi/linux/timex.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/timex.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/tsc.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/msr.h \
-    $(wildcard include/config/TRACEPOINTS) \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi/asm/msr.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/asm/shared/msr.h \
-  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/percpu.h \
-    $(wildcard include/config/KMALLOC_PARTITION_CACHES) \
-    $(wildcard include/config/PAGE_SIZE_4KB) \
-    $(wildcard include/config/NEED_PER_CPU_PAGE_FIRST_CHUNK) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/sched.h \
     $(wildcard include/config/VIRT_CPU_ACCOUNTING_NATIVE) \
     $(wildcard include/config/SCHED_INFO) \
@@ -699,6 +690,14 @@ deps_src/core/controller.o := \
     $(wildcard include/config/POSIX_AUX_CLOCKS) \
     $(wildcard include/config/GENERIC_CMOS_UPDATE) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/clocksource_ids.h \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/workqueue.h \
+    $(wildcard include/config/DEBUG_OBJECTS_WORK) \
+    $(wildcard include/config/FREEZER) \
+    $(wildcard include/config/SYSFS) \
+    $(wildcard include/config/WQ_WATCHDOG) \
+  /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/timer.h \
+    $(wildcard include/config/DEBUG_OBJECTS_TIMERS) \
+    $(wildcard include/config/NO_HZ_COMMON) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/debugobjects.h \
     $(wildcard include/config/DEBUG_OBJECTS) \
     $(wildcard include/config/DEBUG_OBJECTS_FREE) \
@@ -718,6 +717,7 @@ deps_src/core/controller.o := \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/context_tracking_irq.h \
     $(wildcard include/config/CONTEXT_TRACKING_IDLE) \
   /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/rcutree.h \
+  include/ferrite/ferrite.h \
   include/ferrite/ring.h \
   include/ferrite/types.h \
 
@@ -2700,11 +2700,6 @@ deps_src/main.o := \
 src/main.o: $(deps_src/main.o)
 
 $(deps_src/main.o):
-savedcmd_src/metrics/cpu.o := clang -Wp,-MMD,src/metrics/.cpu.o.d -nostdinc -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated -I/usr/lib/modules/7.4.0-6-cachyos/build/include -I/usr/lib/modules/7.4.0-6-cachyos/build/include -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated/uapi -I/usr/lib/modules/7.4.0-6-cachyos/build/include/uapi -I/usr/lib/modules/7.4.0-6-cachyos/build/include/generated/uapi -include /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/compiler-version.h -include /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kconfig.h -include /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=ignored-optimization-argument -Werror=option-ignored -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-anonymous-structs -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64-v3 -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -mharden-sls=all -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O3 -fstack-protector-strong -ftrivial-auto-var-init=zero -fexperimental-late-parse-attributes -fno-stack-clash-protection -fdiagnostics-show-inlining-chain -pg -mfentry -DCC_USING_NOP_MCOUNT -DCC_USING_FENTRY -fno-lto -flto=thin -fsplit-lto-unit -fvisibility=hidden -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-default-const-init-unsafe -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wno-unterminated-string-initialization -Wimplicit-fallthrough -Werror=date-time -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -gdwarf-5 -I././include  -fdebug-info-for-profiling -mllvm -enable-fs-discriminator=true -mllvm -improved-fs-discriminator=true  -DMODULE  -DKBUILD_BASENAME='"cpu"' -DKBUILD_MODNAME='"ferrite"' -D__KBUILD_MODNAME=ferrite -c -o src/metrics/cpu.o src/metrics/cpu.c  
-
-source_src/metrics/cpu.o := src/metrics/cpu.c
-
-
 savedcmd_src/metrics/idle.o := clang -Wp,-MMD,src/metrics/.idle.o.d -nostdinc -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated -I/usr/lib/modules/7.4.0-6-cachyos/build/include -I/usr/lib/modules/7.4.0-6-cachyos/build/include -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/uapi -I/usr/lib/modules/7.4.0-6-cachyos/build/arch/x86/include/generated/uapi -I/usr/lib/modules/7.4.0-6-cachyos/build/include/uapi -I/usr/lib/modules/7.4.0-6-cachyos/build/include/generated/uapi -include /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/compiler-version.h -include /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/kconfig.h -include /usr/lib/modules/7.4.0-6-cachyos/build/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=ignored-optimization-argument -Werror=option-ignored -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-anonymous-structs -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64-v3 -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -mharden-sls=all -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O3 -fstack-protector-strong -ftrivial-auto-var-init=zero -fexperimental-late-parse-attributes -fno-stack-clash-protection -fdiagnostics-show-inlining-chain -pg -mfentry -DCC_USING_NOP_MCOUNT -DCC_USING_FENTRY -fno-lto -flto=thin -fsplit-lto-unit -fvisibility=hidden -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-default-const-init-unsafe -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wno-unterminated-string-initialization -Wimplicit-fallthrough -Werror=date-time -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -gdwarf-5 -I././include  -fdebug-info-for-profiling -mllvm -enable-fs-discriminator=true -mllvm -improved-fs-discriminator=true  -DMODULE  -DKBUILD_BASENAME='"idle"' -DKBUILD_MODNAME='"ferrite"' -D__KBUILD_MODNAME=ferrite -c -o src/metrics/idle.o src/metrics/idle.c  
 
 source_src/metrics/idle.o := src/metrics/idle.c

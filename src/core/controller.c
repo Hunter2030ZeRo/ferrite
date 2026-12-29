@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include <linux/container_of.h>
+#include <linux/ktime.h>
+#include <linux/timekeeping.h>
 #include <linux/errno.h>
 #include <linux/jiffies.h>
 #include <linux/workqueue.h>
@@ -10,7 +13,24 @@
 
 static void ferrite_work(struct work_struct *work)
 {
-    pr_info("Ferrite: work executed\n");
+    struct delayed_work *dwork = to_delayed_work(work);
+    struct ferrite_context *ctx;
+    struct ferrite_sample *sample;
+
+    ctx = container_of_const(dwork, struct ferrite_context, work);
+
+    sample = ferrite_ring_begin(&ctx->ring);
+
+    sample->timestamp_ns = ktime_get_ns();
+
+    ferrite_ring_commit(&ctx->ring);
+
+    pr_info("Ferrite: head=%u count=%u timestamp=%llu\n",
+        ctx->ring.head,
+        ctx->ring.count,
+        sample->timestamp_ns);
+
+    schedule_delayed_work(dwork, msecs_to_jiffies(ctx->interval_ms));
 }
 
 int ferrite_controller_init(struct ferrite_context *ctx)
