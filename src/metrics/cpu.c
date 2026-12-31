@@ -9,6 +9,7 @@
 #include <linux/printk.h>
 #include <linux/err.h>
 #include <linux/errno.h>
+#include <linux/math64.h>
 
 #include <ferrite/metrics.h>
 #include <ferrite/types.h>
@@ -30,6 +31,24 @@ static struct perf_event *ferrite_pmu_create(unsigned int cpu, u64 config)
     };
 
     return perf_event_create_kernel_counter(&attr, cpu, NULL, NULL, NULL);
+}
+
+static bool ferrite_pmu_read(struct perf_event *event, u64 *value)
+{
+    u64 enabled, running;
+    u64 count;
+
+    if (!event)
+        return false;
+
+    count = perf_event_read_value(event, &enabled, &running);
+
+    if (!running)
+        return false;
+    
+    *value = mul_u64_u64_div_u64(count, enabled, running);
+
+    return true;
 }
 
 static int ferrite_pmu_online(unsigned int cpu)
@@ -113,9 +132,11 @@ void ferrite_collect_cpu(struct ferrite_sample *sample)
 
     for_each_online_cpu(cpu) {
         struct kernel_cpustat stat;
+        struct ferrite_cpu_pmu *pmu;
         struct ferrite_cpu_sample *dst;
 
         dst = &sample->cpu_samples[cpu];
+        pmu = per_cpu_ptr(&ferrite_pmu, cpu);
         
         kcpustat_cpu_fetch(&stat, cpu);
 
@@ -129,6 +150,12 @@ void ferrite_collect_cpu(struct ferrite_sample *sample)
         dst->iowait_ns = stat.cpustat[CPUTIME_IOWAIT];
 
         dst->valid |= FERRITE_CPU_TIME_MASK;
+
+        if (ferrite_pmu_read(pmu->instructions, &dst->instructions))
+            dst->valid |= FERRITE_CPU_INSTRUCTIONS;
+
+        if (ferrite_pmu_read(pmu->cycles, &dst->cycles))
+            dst->valid |= FERRITE_CPU_CYCLES;
     }
 
     cpus_read_unlock();
